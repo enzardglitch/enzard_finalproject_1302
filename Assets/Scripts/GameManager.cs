@@ -6,9 +6,11 @@ public class GameManager : MonoBehaviour
     public static GameManager instance;
     bool gameStart = false;
     bool gameActive = false;
-    float gracePeriod = 10;
+
     float timerStart = 0;
 
+    [SerializeField]
+    float gracePeriod;
     [SerializeField]
     GameObject angelPrefab;
     [SerializeField]

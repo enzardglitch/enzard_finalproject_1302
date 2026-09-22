@@ -7,7 +7,12 @@ public class Angel : MonoBehaviour
 
     [SerializeField]
     GameObject face;
+    [SerializeField]
+    GameObject explosionObject;
+    ParticleSystem explosion;
     public GameObject target;
+
+    bool alive = true;
 
     public float erraticMultiplier = 1f;
     float erratic = 0;
@@ -19,6 +24,7 @@ public class Angel : MonoBehaviour
     void Start()
     {
         elevation = Random.Range(10, 40);
+        explosion = explosionObject.GetComponent<ParticleSystem>();
     }
 
     void UpdateMomentum()
@@ -52,7 +58,7 @@ public class Angel : MonoBehaviour
         transform.LookAt(target.transform);
         Vector3 randomX = transform.right * directionX;
         Vector3 randomY = transform.up * directionY;
-        Vector3 randomZ = transform.forward * (float)Random.Range(0, 5) * 10;
+        Vector3 randomZ = transform.forward * (float)Random.Range(0, 5) * 30;
 
         transform.position += (randomX + randomY + randomZ) * Time.deltaTime;
     }
@@ -63,9 +69,17 @@ public class Angel : MonoBehaviour
             GameManager.instance.GameOver();
         }
     }
+
+    public void Die()
+    {
+        alive = false;
+        explosion.Emit(100);
+        face.SetActive(false);
+        Destroy(gameObject, 10);
+    }
     void Update()
     {
-
+        if (alive == false) { return; }
         UpdateMomentum();
         Move();
         AttemptKill();

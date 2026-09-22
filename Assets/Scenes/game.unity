@@ -334,7 +334,7 @@ Transform:
   m_GameObject: {fileID: 141422689}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.99, z: 0}
+  m_LocalPosition: {x: 0, y: 2.17, z: -40.44}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -473,7 +473,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: b7948938119c4514fa095fec4b23fca9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -515,7 +515,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 101.15507, y: 1, z: 199.30714}
+  m_LocalScale: {x: 34793.94, y: 1, z: 76620.78}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -2827,6 +2827,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd5e124844986e448a6d924de5ee2378, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  gracePeriod: 30
   angelPrefab: {fileID: 6567124111397568125, guid: 9f52b02cedaa011489376686f7c191f4, type: 3}
   player: {fileID: 141422689}
   startSpawnGap: 20
@@ -6371,6 +6372,10 @@ PrefabInstance:
     - target: {fileID: 7869881139272038974, guid: 3c2e396b2466bdf46b124de9d739b2a9, type: 3}
       propertyPath: input.m_SingletonActionBindings.Array.data[0].m_Interactions
       value: Press(behavior=2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8900522495617695721, guid: 3c2e396b2466bdf46b124de9d739b2a9, type: 3}
+      propertyPath: m_Pitch
+      value: 1.03
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7179614881734544509, guid: 3c2e396b2466bdf46b124de9d739b2a9, type: 3}

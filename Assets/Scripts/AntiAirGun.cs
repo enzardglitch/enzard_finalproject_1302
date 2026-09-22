@@ -15,6 +15,9 @@ public class AntiAirGun : MonoBehaviour
     [SerializeField]
     GameObject seatObject;
     Seat seat;
+    [SerializeField]
+    GameObject gunSoundObject;
+    AudioSource gunSound;
 
 
     double lastFired = 0;
@@ -36,6 +39,7 @@ public class AntiAirGun : MonoBehaviour
     {
         seat = seatObject.GetComponent<Seat>();
         input.Enable();
+        gunSound = gunSoundObject.GetComponent<AudioSource>();
     }
 
     void Turn()
@@ -87,6 +91,8 @@ public class AntiAirGun : MonoBehaviour
 
         bulletRB.AddRelativeForce(new Vector3(0, 0, 500), ForceMode.Impulse);
         Destroy(bullet, 5);
+
+        gunSound.PlayOneShot(gunSound.clip);
     }
 
 

@@ -14,9 +14,10 @@ public class Bullet : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.GetComponent<Angel>()!= null)
+        Angel angel = collision.gameObject.GetComponent<Angel>();
+        if (angel != null)
         {
-            Destroy(collision.gameObject);
+            angel.Die();
         }
         Destroy(gameObject);
     }
@@ -27,7 +28,7 @@ public class Bullet : MonoBehaviour
         float size = Vector3.Distance(transform.position, Camera.main.transform.position) / 150;
         trail.startWidth = size;
         trail.endWidth = size/5;
-        float size2 = Vector3.Distance(transform.position, Camera.main.transform.position) / 100;
+        float size2 = Vector3.Distance(transform.position, Camera.main.transform.position) / 70;
         glow.transform.localScale = new Vector3(size2, size2, size2);
     }
 }
