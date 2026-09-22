@@ -29,7 +29,7 @@ public class Camea : MonoBehaviour
 
     void Start()
     {
-        Cursor.lockState = CursorLockMode.Locked;
+        //Cursor.lockState = CursorLockMode.Locked;
         rb = player.GetComponent<Rigidbody>();
     }
     void Update()
