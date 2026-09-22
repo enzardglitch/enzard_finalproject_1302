@@ -33,7 +33,6 @@ public class Audio : MonoBehaviour
     void Start()
     {
         LoadVolumes();
-        PlayBGM(0);
     }
 
     private void StopAllBGM()

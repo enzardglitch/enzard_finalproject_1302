@@ -11,6 +11,7 @@ public class MainMenu : MonoBehaviour
     public void Start()
     {
         Time.timeScale = 1;
+        Audio.instance.PlayBGM(0);
     }
     public void ChangeMenu(string menuname)
     {

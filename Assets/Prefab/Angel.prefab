@@ -5514,7 +5514,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 3
       scalar: 100
-      minScalar: 5000
+      minScalar: 1000
       maxCurve:
         serializedVersion: 2
         m_Curve:

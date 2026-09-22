@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     bool gameActive = false;
 
     float timerStart = 0;
+    float timerActive = 0;
 
     [SerializeField]
     float gracePeriod;
@@ -78,15 +79,26 @@ public class GameManager : MonoBehaviour
 
 
     }
-
+    void Start()
+    {
+        Audio.instance.PlayBGM(1);
+    }
 
     void Update()
     {
         if (gameStart == false) { return; }
-        UIManager.instance.UpdateTimer(gracePeriod - Time.time+timerStart);
+        if (gameActive == false)
+        {
+            UIManager.instance.UpdateTimer(gracePeriod - Time.time + timerStart);
+        }
+        else
+        {
+            UIManager.instance.UpdateTimer(Time.time - timerActive);
+        }
         if (Time.time - timerStart > gracePeriod && gameActive == false) 
         {
             gameActive = true;
+            timerActive = Time.time;
             UIManager.instance.ShowStartText();
         }
 

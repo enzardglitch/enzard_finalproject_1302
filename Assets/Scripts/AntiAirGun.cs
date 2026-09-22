@@ -18,6 +18,10 @@ public class AntiAirGun : MonoBehaviour
     [SerializeField]
     GameObject gunSoundObject;
     AudioSource gunSound;
+    ParticleSystem muzzleFlash;
+    [SerializeField]
+    GameObject smokeObject;
+    ParticleSystem smoke;
 
 
     double lastFired = 0;
@@ -39,7 +43,10 @@ public class AntiAirGun : MonoBehaviour
     {
         seat = seatObject.GetComponent<Seat>();
         input.Enable();
+
         gunSound = gunSoundObject.GetComponent<AudioSource>();
+        muzzleFlash = bulletPoint.GetComponent<ParticleSystem>();
+        smoke = smokeObject.GetComponent<ParticleSystem>();
     }
 
     void Turn()
@@ -93,6 +100,8 @@ public class AntiAirGun : MonoBehaviour
         Destroy(bullet, 5);
 
         gunSound.PlayOneShot(gunSound.clip);
+        muzzleFlash.Emit(20);
+        smoke.Emit(10);
     }
 
 
@@ -101,9 +110,8 @@ public class AntiAirGun : MonoBehaviour
         if (seat.occupied == false) { return; }
         Turn();
         UpdateMouse();
-        if (mouseHolding == true)
+        if (mouseHolding == true && Time.timeScale > 0)
         {
-
             Fire();
         }
     }

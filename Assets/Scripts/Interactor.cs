@@ -41,7 +41,7 @@ public class Interactor : MonoBehaviour
 
     void UpdateInteractCanvas()
     {
-        if (interactInRange.Count > 0)
+        if (interactInRange.Count > 0 && player.playerState == PlayerState.Standing)
         {
             foreach (GameObject other in interactInRange)
             {
