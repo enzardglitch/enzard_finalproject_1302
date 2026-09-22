@@ -56,9 +56,9 @@ public class GameManager : MonoBehaviour
         spawnReady = false;
         timeLastSpawn = Time.time;
 
-        float progress = (Time.time - timerStart) / 200;
+        float progress = (Time.time - timerActive) / 180;
 
-        float gap = startSpawnGap * (1-progress); //pure gap
+        float gap = startSpawnGap * (1-progress); 
         print(gap);
         if (gap < 5)
         {

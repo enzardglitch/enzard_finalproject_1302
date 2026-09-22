@@ -8,8 +8,8 @@ public class Camea : MonoBehaviour
     float rotationY = 0;
 
     [SerializeField]
-
-    GameObject player;
+    GameObject playerObject;
+    Player player;
     Rigidbody rb;
 
     [SerializeField]
@@ -23,6 +23,9 @@ public class Camea : MonoBehaviour
     float shakeReduce;
     [SerializeField]
     float shakeSpeed;
+    [SerializeField]
+    AudioSource[] footsteps;
+    bool walkedHalf = false;
 
 
     public static float mouseSensitivity = 10f;
@@ -30,19 +33,34 @@ public class Camea : MonoBehaviour
     void Start()
     {
         //Cursor.lockState = CursorLockMode.Locked;
+        player = playerObject.GetComponent<Player>();
         rb = player.GetComponent<Rigidbody>();
     }
     void Update()
     {
-        CamShake();
+        Look();
+        if (player.playerState == PlayerState.Standing) 
+        {
+            CamShake();
+        }
         Camera.main.transform.position = player.transform.TransformPoint(cameraOffset);
 
 
 
+    }
+
+    void Look()
+    {
         Vector2 mouseDelta = Mouse.current.delta.ReadValue();
-        rotationX += mouseDelta.y * mouseSensitivity*Time.deltaTime;
+        rotationX += mouseDelta.y * mouseSensitivity * Time.deltaTime;
         rotationY += mouseDelta.x * mouseSensitivity * Time.deltaTime;
         transform.localEulerAngles = new Vector3(-rotationX, rotationY, -cameraRotationZ);
+    }
+
+    void PlayFootstep()
+    {
+        AudioSource audio = footsteps[Random.Range(0, footsteps.Length)];
+        audio.PlayOneShot(audio.clip);
     }
 
     public void CamShake()
@@ -52,9 +70,18 @@ public class Camea : MonoBehaviour
 
 
         shakeProgress += Time.deltaTime * shakeAmount*shakeSpeed;
+        if (shakeProgress > 0.5f && walkedHalf == false)
+        {
+            walkedHalf = true;
+            PlayFootstep();
+        }
+
+
         if (shakeProgress >= 1)
         {
             shakeProgress -= 1;
+            walkedHalf = false;
+            PlayFootstep();
         }
         float posY = Mathf.Sin((shakeProgress-Mathf.Floor(shakeProgress*2)/2) * Mathf.PI*2);
         float posX = Mathf.Abs(shakeProgress - 0.5f)*2;

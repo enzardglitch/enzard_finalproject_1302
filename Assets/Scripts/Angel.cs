@@ -61,7 +61,7 @@ public class Angel : MonoBehaviour
         Vector3 randomZ = transform.forward * (float)Random.Range(0, 5) * 30;
 
         transform.position += (randomX + randomY + randomZ) * Time.deltaTime;
-        if (transform.position.y < 5) { transform.position += new Vector3(0, 1, 0); }
+        if (transform.position.y < 5) { directionY = 0;  transform.position += new Vector3(0, 5, 0); }
     }
     void AttemptKill()
     {
@@ -73,6 +73,7 @@ public class Angel : MonoBehaviour
 
     public void Die()
     {
+        if (alive == false) { return; }
         alive = false;
         explosion.Emit(100);
         face.SetActive(false);

@@ -14,24 +14,16 @@ public class UIManager : MonoBehaviour
     GameObject gameOverText;
     [SerializeField]
     GameObject option;
-    [SerializeField]
-    GameObject endTimeObject;
     TMP_Text endTime;
     public TMP_Text timer;
 
     public bool optionOpen = false;
-
-    public float survivalTime = 0;
 
     float textTime = 0;
     bool startTextClosed = true;
     void Awake()
     {
         instance = this;
-    }
-    void Start()
-    {
-        endTime = endTimeObject.GetComponent<TMP_Text>();
     }
 
     public void ClosePrologue()
@@ -92,7 +84,7 @@ public class UIManager : MonoBehaviour
 
     void Update()
     {
-        if (startTextClosed == false && Time.time - textTime > 3)
+        if (startTextClosed == false && Time.time - textTime > 5)
         {
             startTextClosed = true;
             CloseStartText();
