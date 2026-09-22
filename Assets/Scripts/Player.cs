@@ -19,16 +19,6 @@ public class Player : MonoBehaviour
 
     public InputAction o;
 
-
-    void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.GetComponent<Angel>() != null)
-        {
-            print("A");
-            GameManager.instance.GameOver();
-        }
-    }
-
     void Start()
     {
         interactor = interactorObject.GetComponent<Interactor>();
@@ -54,6 +44,11 @@ public class Player : MonoBehaviour
                     ExitSeat();
                     break;
             }
+
+        }
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            UIManager.instance.ShowOption();
 
         }
     }

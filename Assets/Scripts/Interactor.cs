@@ -26,7 +26,6 @@ public class Interactor : MonoBehaviour
         GameObject stuff = others.gameObject;
         if (stuff.GetComponent<IInteractible>() == null) { return; }
         interactInRange.Add(stuff);
-        print("hi");
         print(interactInRange);
     }
 
@@ -35,7 +34,6 @@ public class Interactor : MonoBehaviour
         GameObject stuff = others.gameObject;
         if (interactInRange.Contains(stuff))
         {
-            print("bye");
             interactInRange.Remove(stuff);
         }
         print(interactInRange);

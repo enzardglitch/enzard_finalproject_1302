@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,6 +8,10 @@ public class MainMenu : MonoBehaviour
     private GameObject menus;
     [SerializeField]
     private GameObject currentMenu;
+    public void Start()
+    {
+        Time.timeScale = 1;
+    }
     public void ChangeMenu(string menuname)
     {
         Transform newMenu = menus.transform.Find(menuname);

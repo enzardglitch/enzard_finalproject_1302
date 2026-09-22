@@ -8,7 +8,18 @@ public class GameManager : MonoBehaviour
     bool gameActive = false;
     float gracePeriod = 10;
     float timerStart = 0;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    [SerializeField]
+    GameObject angelPrefab;
+    [SerializeField]
+    GameObject player;
+    [SerializeField]
+    float startSpawnGap;
+    float spawnGap;
+    float spawnGapBuffer;
+    float timeLastSpawn = 0;
+    bool spawnReady = false;
+
     void Awake()
     {
         instance = this;
@@ -18,7 +29,9 @@ public class GameManager : MonoBehaviour
     {
         gameStart = true;
         timerStart = Time.time;
+        Time.timeScale = 1;
         Cursor.lockState = CursorLockMode.Locked;
+
     }
 
     public void GameOver()
@@ -26,8 +39,6 @@ public class GameManager : MonoBehaviour
         UIManager.instance.ShowGameOver();
         Time.timeScale = 0;
         Cursor.lockState = CursorLockMode.None;
-        Audio.instance.AdjustMasterVolume(0);
-
     }
 
     public void RestartGame()
@@ -35,15 +46,49 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
-    // Update is called once per frame
+    public void SpawnAngel()
+    {
+        if ((Time.time-timeLastSpawn)>spawnGap) { spawnReady = true; }
+        if (spawnReady == false) { return; }
+        spawnReady = false;
+        timeLastSpawn = Time.time;
+
+        float progress = (Time.time - timerStart) / 200;
+
+        float gap = startSpawnGap * (1-progress); //pure gap
+        print(gap);
+        if (gap < 5)
+        {
+            gap = 5;
+        }
+        spawnGap = Random.Range(5, spawnGapBuffer);
+
+        spawnGapBuffer += gap - spawnGap;
+
+        int distance = 3000;
+        Vector3 spawnPosition = new Vector3(Random.Range(-100, 100), Random.Range(0, 100), Random.Range(-100, 100)).normalized;
+        GameObject angelObject = Instantiate(angelPrefab, spawnPosition * distance, Quaternion.identity);
+        Angel angel = angelObject.GetComponent<Angel>();
+        angel.target = player;
+        angel.erraticMultiplier = progress;
+
+
+
+
+    }
+
+
     void Update()
     {
         if (gameStart == false) { return; }
-        UIManager.instance.UpdateTimer(gracePeriod - Time.time);
+        UIManager.instance.UpdateTimer(gracePeriod - Time.time+timerStart);
         if (Time.time - timerStart > gracePeriod && gameActive == false) 
         {
             gameActive = true;
             UIManager.instance.ShowStartText();
         }
+
+        if (gameActive == false) { return; }
+        SpawnAngel();
     }
 }

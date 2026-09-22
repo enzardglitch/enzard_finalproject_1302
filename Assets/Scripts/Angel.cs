@@ -7,10 +7,9 @@ public class Angel : MonoBehaviour
 
     [SerializeField]
     GameObject face;
-    [SerializeField]
-    GameObject target;
+    public GameObject target;
 
-    float erraticMultiplier = 0.1f;
+    public float erraticMultiplier = 1f;
     float erratic = 0;
     float erraticSpeed = 0.025f;
     float directionX = 0;
@@ -22,21 +21,23 @@ public class Angel : MonoBehaviour
         elevation = Random.Range(10, 40);
     }
 
-    // Update is called once per frame
-    void Update()
+    void UpdateMomentum()
     {
-        erratic += Time.deltaTime*erraticSpeed;  
+        erratic += Time.deltaTime * erraticSpeed;
         if (erratic > 1) { erratic = 0; }
-        if (Mathf.Abs(directionY) > 1f)
+
+        if (Mathf.Abs(directionY) > 200f)
         {
             directionY = 0;
         }
-        if (Mathf.Abs(directionX)>2f)
+        if (Mathf.Abs(directionX) > 200f)
         {
             directionX = 0;
         }
+    }
 
-
+    void Move()
+    {
         Vector3 toTarget = transform.position - target.transform.position;
 
         float horizontalDistance = new Vector3(toTarget.x, 0f, toTarget.z).magnitude;
@@ -44,21 +45,31 @@ public class Angel : MonoBehaviour
 
         float pitchAngle = Mathf.Atan2(verticalDistance, horizontalDistance) * Mathf.Rad2Deg;
 
-        directionX += (float)Random.Range(-20, 21)/200* erratic*erraticMultiplier;
-        directionY += (float)Random.Range(15-pitchAngle, elevation) / 200* erratic * erraticMultiplier;
+        directionX += (float)Random.Range(-20, 21) / 2 * erratic * erraticMultiplier;
+        directionY += (float)Random.Range(15 - pitchAngle, elevation) / 2 * erratic * erraticMultiplier;
 
         face.transform.rotation = Camera.main.transform.rotation;
         transform.LookAt(target.transform);
         Vector3 randomX = transform.right * directionX;
         Vector3 randomY = transform.up * directionY;
-        Vector3 randomZ = transform.forward * (float)Random.Range(0, 5) / 10;
+        Vector3 randomZ = transform.forward * (float)Random.Range(0, 5) * 10;
 
-        transform.position += (randomX+randomY+randomZ);
-
+        transform.position += (randomX + randomY + randomZ) * Time.deltaTime;
+    }
+    void AttemptKill()
+    {
         if (Vector3.Distance(target.transform.position, transform.position) < 10)
         {
-            print("AAAAAAAAA");
             GameManager.instance.GameOver();
         }
+    }
+    void Update()
+    {
+
+        UpdateMomentum();
+        Move();
+        AttemptKill();
+
+
     }
 }

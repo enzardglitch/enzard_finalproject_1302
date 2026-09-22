@@ -25,7 +25,7 @@ public class Camea : MonoBehaviour
     float shakeSpeed;
 
 
-    public static float mouseSensitivity = 0.1f;
+    public static float mouseSensitivity = 10f;
 
     void Start()
     {
@@ -40,8 +40,8 @@ public class Camea : MonoBehaviour
 
 
         Vector2 mouseDelta = Mouse.current.delta.ReadValue();
-        rotationX += mouseDelta.y * mouseSensitivity;
-        rotationY += mouseDelta.x * mouseSensitivity;
+        rotationX += mouseDelta.y * mouseSensitivity*Time.deltaTime;
+        rotationY += mouseDelta.x * mouseSensitivity * Time.deltaTime;
         transform.localEulerAngles = new Vector3(-rotationX, rotationY, -cameraRotationZ);
     }
 

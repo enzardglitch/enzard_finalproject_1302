@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class UIManager : MonoBehaviour
 {
@@ -11,7 +12,11 @@ public class UIManager : MonoBehaviour
     GameObject startText;
     [SerializeField]
     GameObject gameOverText;
+    [SerializeField]
+    GameObject option;
     public TMP_Text timer;
+
+    public bool optionOpen = false;
 
     float textTime = 0;
     bool startTextShown = false;
@@ -23,10 +28,10 @@ public class UIManager : MonoBehaviour
     public void ClosePrologue()
     {
         prologue.SetActive(false);
-        Cursor.lockState = CursorLockMode.Locked;
+        timer.gameObject.SetActive(true);
         GameManager.instance.StartGame();
     }
-    // Update is called once per frame
+
     void Update()
     {
         if (startTextShown == false&&Time.time-textTime>3 )
@@ -55,5 +60,29 @@ public class UIManager : MonoBehaviour
     public void ShowGameOver()
     {
         gameOverText.SetActive(true);
+    }
+
+    public void ToMenu()
+    {
+        SceneManager.LoadScene("Menu");
+    }
+
+    public void ShowOption()
+    {
+        if (optionOpen == false)
+        {
+            optionOpen = true;
+            Cursor.lockState = CursorLockMode.None;
+            Time.timeScale = 0;
+
+        }
+        else
+        {
+            optionOpen = false;
+            Cursor.lockState = CursorLockMode.Locked;
+            Time.timeScale = 1;
+
+        }
+        option.SetActive(optionOpen);
     }
 }
